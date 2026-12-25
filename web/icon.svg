@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Android cuts the icon to a circle or similar, so the pot stays within the middle. -->
+  <rect width="512" height="512" fill="#a4492a"/>
+  <path d="M182 142 Q98 262 192 372 L320 372 Q414 262 330 142 Z" fill="#f3e4da"/>
+  <path d="M157 190 Q120 284 192 372 L320 372 Q392 284 355 190 Z" fill="#8fc0d6"/>
+  <path d="M182 142 Q98 262 192 372 L320 372 Q414 262 330 142" fill="none" stroke="#fffaf5" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

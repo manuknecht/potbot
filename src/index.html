@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PotBot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PotBot</h1>
+    <details class="settings">
+      <summary aria-label="Einstellungen" title="Einstellungen">⚙</summary>
+      <div class="settings-menu">
+        <label for="shrinkage">Schwindung (Länge, nass bis gebrannt)</label>
+        <span class="with-unit"><input id="shrinkage" type="text" inputmode="decimal" autocomplete="off" value="11,5"> %</span>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div id="shapes" class="shapes" role="group" aria-label="Objekt"></div>
+
+      <h2>Innenmasse, nasser Ton</h2>
+      <div id="dimensions"></div>
+      <div class="row">
+        <label for="fillDistance">Fülllinie unter dem Rand</label>
+        <span class="with-unit"><input id="fillDistance" type="text" inputmode="decimal" autocomplete="off" value="1"> cm</span>
+        <span class="fired-value" id="fillDistanceFired"></span>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+
+      <h2>Volumen</h2>
+      <dl class="results">
+        <div class="main-result"><dt>Bis zur Fülllinie</dt><dd><span id="volumeFillLine"></span> dl</dd></div>
+        <div><dt>Bis zum Rand</dt><dd><span id="volumeBrim"></span> dl</dd></div>
+      </dl>
+      <p id="shrinkageNote" class="note"></p>
+
+      <h2>Wunschvolumen</h2>
+      <form id="targetForm">
+        <fieldset>
+          <legend>Diese Masse anpassen:</legend>
+          <div id="scaleFields"></div>
+        </fieldset>
+        <label for="targetVolume">Bis zur Fülllinie, gebrannt</label>
+        <span class="with-unit"><input id="targetVolume" type="text" inputmode="decimal" autocomplete="off" value="3"> dl</span>
+        <button type="submit">Masse anpassen</button>
+      </form>
+      <p id="targetMessage" class="note" role="status"></p>
+    </section>
+
+    <section class="view">
+      <svg id="drawing" role="img" aria-label="Seitenansicht des Objekts"></svg>
+      <ul class="legend">
+        <li><span class="key key-wet"></span>Nass</li>
+        <li><span class="key key-fired"></span>Gebrannt</li>
+        <li><span class="key key-fill"></span>Fülllinie (nass)</li>
+      </ul>
+    </section>
+  </main>
+
+  <template id="dimensionTemplate">
+    <div class="row">
+      <label></label>
+      <span class="with-unit"><input type="text" inputmode="decimal" autocomplete="off"> cm</span>
+      <span class="fired-value"></span>
+    </div>
+  </template>
+
+  <script src="geometry.js"></script>
+  <script src="texts.js"></script>
+  <script src="drawing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

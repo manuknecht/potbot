@@ -1,0 +1,3 @@
+# Same line endings everywhere, so that the build gives the same result
+* text=auto eol=lf
+*.png binary
